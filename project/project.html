@@ -258,3 +258,133 @@ const products = [
     {"name": "Apple iPad", "tag": "Sharp display", "price": 34900, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/IPAD.jpeg?width=330", "about": "A general-purpose tablet for study and fun.", "pos": ["Sharp display", "Smooth, simple software"], "neg": ["Accessories cost extra", "No memory card slot"]}
 ];
 
+const cart = {};          // product index -> quantity
+let checkoutItem = null;  // product index for "Buy Now", null for a cart checkout
+let toastTimer;
+
+const $ = id => document.getElementById(id);
+const formatPrice = amount => "₹" + amount.toLocaleString("en-IN");
+const show = id => $(id).style.display = "flex";
+const hide = id => $(id).style.display = "none";
+
+$("productGrid").innerHTML = products.map((product, index) => `
+    <div class="product">
+        <img src="${product.image}" alt="${product.name}">
+        <div class="product-info">
+            <h3>${product.name}</h3>
+            <p class="tag">${product.tag}</p>
+            <div class="price">${formatPrice(product.price)}</div>
+            <details>
+                <summary>Details</summary>
+                <p>${product.about}</p>
+                <b>Positives</b><ul>${product.pos.map(t => `<li>${t}</li>`).join("")}</ul>
+                <b>Negatives</b><ul>${product.neg.map(t => `<li>${t}</li>`).join("")}</ul>
+            </details>
+            <div class="product-buttons">
+                <button class="add-btn" onclick="addToCart(${index})">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow(${index})">Buy Now</button>
+            </div>
+        </div>
+    </div>
+`).join("");
+
+function showToast(message) {
+    $("toast").innerText = message;
+    $("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2500);
+}
+
+function cartSummary() {
+    let count = 0, total = 0;
+    for (const index in cart) {
+        count += cart[index];
+        total += cart[index] * products[index].price;
+    }
+    return { count, total };
+}
+
+function renderCart() {
+    const { count, total } = cartSummary();
+    $("cartCount").innerText = count;
+    $("cartTotal").innerText = formatPrice(total);
+    $("checkoutBtn").disabled = count === 0;
+
+    $("cartItems").innerHTML = count === 0
+        ? "<p>Your cart is empty.</p>"
+        : Object.entries(cart).map(([index, quantity]) => `
+            <div class="cart-item">
+                <div>
+                    ${products[index].name}
+                    <small>${formatPrice(products[index].price)} × ${quantity} = ${formatPrice(products[index].price * quantity)}</small>
+                </div>
+                <div class="qty">
+                    <button aria-label="Remove one" onclick="changeQuantity(${index}, -1)">−</button>
+                    <span>${quantity}</span>
+                    <button aria-label="Add one" onclick="changeQuantity(${index}, 1)">+</button>
+                </div>
+            </div>
+        `).join("");
+}
+
+function addToCart(index) {
+    cart[index] = (cart[index] || 0) + 1;
+    renderCart();
+    showToast(products[index].name + " added to cart");
+}
+
+function changeQuantity(index, change) {
+    cart[index] += change;
+    if (cart[index] <= 0) delete cart[index];
+    renderCart();
+}
+
+function openCart()  { renderCart(); show("cartModal"); }
+function closeCart() { hide("cartModal"); }
+function openLogin()  { show("loginModal"); }
+function closeLogin() { hide("loginModal"); }
+function closeCheckout() { hide("checkoutModal"); }
+
+function login(event) {
+    event.preventDefault();
+    event.target.reset();
+    closeLogin();
+    showToast("Login successful");
+}
+
+function openCheckout(text) {
+    $("checkoutProduct").innerText = text;
+    show("checkoutModal");
+}
+
+function buyNow(index) {
+    checkoutItem = index;
+    openCheckout(products[index].name + " - " + formatPrice(products[index].price));
+}
+
+function checkoutCart() {
+    const { count, total } = cartSummary();
+    checkoutItem = null;
+    closeCart();
+    openCheckout(count + (count === 1 ? " item" : " items") + " - " + formatPrice(total));
+}
+
+function placeOrder(event) {
+    event.preventDefault();
+
+    // Only a cart checkout empties the cart; "Buy Now" leaves it as it is
+    if (checkoutItem === null) {
+        for (const index in cart) delete cart[index];
+        renderCart();
+    }
+
+    event.target.reset();
+    closeCheckout();
+    showToast("Successfully bought! Thank you for your order");
+}
+
+renderCart();
+</script>
+
+</body>
+</html>
