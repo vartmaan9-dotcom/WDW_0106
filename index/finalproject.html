@@ -227,3 +227,64 @@ footer p { margin: 7px; font-size: 14px; color: #ccc; }
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+const products = [
+    {"name": "iPhone 13", "tag": "A15 chip, 6.1 inch OLED", "price": 49900, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/IPhone_13.jpg?width=330", "about": "A dependable everyday iPhone with good cameras.", "pos": ["Fast A15 chip", "Sharp OLED screen"], "neg": ["Only 60Hz screen", "Lightning port, no charger"]},
+    {"name": "MacBook Air M1", "tag": "M1 chip, 13.3 inch", "price": 69900, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Macbook_Air_2020_(M1)_-_1.jpg?width=330", "about": "A light laptop for study and office work.", "pos": ["Fast and silent, no fan", "Long battery life"], "neg": ["Only two USB-C ports", "720p webcam"]},
+    {"name": "Sony WH-1000XM3", "tag": "Noise cancelling", "price": 19990, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.jpg?width=330", "about": "Over-ear headphones for travel and focus.", "pos": ["Strong noise cancelling", "About 30 hours battery"], "neg": ["No water resistance", "Touch controls can misfire"]},
+    {"name": "Galaxy Tab S8", "tag": "11 inch, S Pen", "price": 58999, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Galaxy_Tab_S8.jpg?width=330", "about": "A powerful tablet for notes, drawing and videos.", "pos": ["Smooth 120Hz screen", "S Pen included"], "neg": ["LCD, not AMOLED", "No headphone jack"]},
+    {"name": "Keychron K8", "tag": "Wireless mechanical", "price": 7499, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Keychron_K8_Non-Backlight_Wireless_Mechanical_Keyboard.jpg?width=330", "about": "A tenkeyless keyboard for typing on Mac or Windows.", "pos": ["Pairs with 3 devices", "Works wired or Bluetooth"], "neg": ["No number pad", "Tall, may need a wrist rest"]},
+    {"name": "Logitech G502 Hero", "tag": "25K sensor, 11 buttons", "price": 3995, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Logitech_G502_Hero.jpg?width=330", "about": "A feature-packed wired gaming mouse.", "pos": ["Accurate 25K sensor", "11 programmable buttons"], "neg": ["Heavy for fast games", "Wired only"]},
+    {"name": "Galaxy S23", "tag": "6.1 inch, 50 MP", "price": 54999, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Galaxy_s23.jpg?width=330", "about": "A compact flagship phone.", "pos": ["Fast Snapdragon 8 Gen 2", "Easy to hold, 120Hz screen"], "neg": ["Smaller 3900 mAh battery", "No charger in box"]},
+    {"name": "ThinkPad P15v", "tag": "15.6 inch workstation", "price": 95000, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lenovo_ThinkPad_P15v_1st_Gen_(2020).jpg?width=330", "about": "A work laptop for design and engineering software.", "pos": ["Dedicated graphics option", "Good keyboard and many ports"], "neg": ["Heavy, about 2 kg", "Modest battery life"]},
+    {"name": "Bose QC 35 II", "tag": "Wireless, about 20 hours", "price": 22500, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bose_QuietComfort_35_II_Wireless_Headphones.jpg?width=330", "about": "Comfortable wireless headphones for long use.", "pos": ["Very comfortable", "Good noise cancelling"], "neg": ["Older micro-USB charging", "No aptX or LDAC"]},
+    {"name": "iPad Air 2020", "tag": "Slim and fast", "price": 54900, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/IPad_Air_2020_(51012790753).jpg?width=330", "about": "A slim tablet for study and entertainment.", "pos": ["Fast A14 chip", "Works with Apple Pencil 2"], "neg": ["60Hz screen", "No headphone jack"]},
+    {"name": "Keychron K4", "tag": "Compact, number pad", "price": 6999, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Keychron_K4_mechanical_keyboard.jpg?width=330", "about": "A compact keyboard that keeps the number pad.", "pos": ["Number pad in less space", "Pairs with 3 devices"], "neg": ["Crowded key layout", "Tall, may need a wrist rest"]},
+    {"name": "Razer DeathAdder", "tag": "Gaming, RGB light", "price": 3499, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Razer_Deathadder_Chroma_1_2017-01-01.jpg?width=330", "about": "A comfortable wired mouse for gaming.", "pos": ["Comfortable right-hand shape", "RGB lighting"], "neg": ["Not for left-handed users", "Few extra buttons"]},
+    {"name": "Galaxy S23 Ultra", "tag": "200 MP, S Pen", "price": 89999, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Back_view_of_Samsung_Galaxy_S23_Ultra_Green.jpg?width=330", "about": "A large premium phone for photos and notes.", "pos": ["200 MP camera", "S Pen and 5000 mAh battery"], "neg": ["Big and heavy", "Expensive"]},
+    {"name": "MacBook Air 512 GB", "tag": "M1 chip, 512 GB", "price": 84900, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/MacBook_Air_.jpg?width=330", "about": "The M1 Air with more room for files.", "pos": ["512 GB storage", "Silent, long battery life"], "neg": ["Only two USB-C ports", "Storage can't be upgraded"]},
+    {"name": "Bose QC 25", "tag": "Wired, foldable", "price": 14900, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones.jpg?width=330", "about": "Foldable wired headphones for travel.", "pos": ["Very comfortable", "Folds into a case"], "neg": ["Wired only", "Noise cancelling needs an AAA battery"]},
+    {"name": "iPad 9th Gen", "tag": "Good for study", "price": 29900, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/IPad_9th_Generation_2024.jpg?width=330", "about": "A basic iPad for classes and videos.", "pos": ["Affordable for an iPad", "Has headphone jack"], "neg": ["Thick bezels", "Only Apple Pencil 1"]},
+    {"name": "Logitech Keyboard", "tag": "Mechanical keys", "price": 6500, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Logitech_Mechanical_Keyboard_(49279967096).jpg?width=330", "about": "A mechanical keyboard for typing and games.", "pos": ["Clear key feedback", "Durable switches"], "neg": ["Can be noisy", "Bulkier than slim keyboards"]},
+    {"name": "DeathAdder V2 Pro", "tag": "Wireless, light", "price": 8999, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Razer_DeathAdder_V2_Pro_Wireless_on_a_mousepad.jpg?width=330", "about": "A light wireless gaming mouse.", "pos": ["Accurate 20K sensor", "Long battery life"], "neg": ["Micro-USB charging", "Not for left-handed users"]},
+    {"name": "iPhone 13 256 GB", "tag": "256 GB storage", "price": 59900, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/IPhone_13_White_256g.jpg?width=330", "about": "The iPhone 13 with extra space for photos.", "pos": ["256 GB storage", "Fast A15 chip"], "neg": ["Only 60Hz screen", "No memory card slot"]},
+    {"name": "ThinkPad T440", "tag": "14 inch, sturdy", "price": 32000, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lenovo_ThinkPad_T440.jpg?width=330", "about": "An older business laptop for basic work.", "pos": ["Sturdy build", "Good keyboard"], "neg": ["Old processor", "No official Windows 11"]},
+    {"name": "Galaxy S23+", "tag": "6.6 inch, 4700 mAh", "price": 64999, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Galaxy_S23_Series.jpg?width=330", "about": "A bigger S23 with better battery.", "pos": ["Large 6.6 inch screen", "45W charging support"], "neg": ["No charger in box", "No memory card slot"]},
+    {"name": "Galaxy Tab S5e", "tag": "10.5 inch AMOLED", "price": 29999, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Galaxy_Tab_S5e.jpg?width=330", "about": "A thin, older tablet for watching videos.", "pos": ["Vivid AMOLED screen", "Very slim and light"], "neg": ["Older, slower chip", "No S Pen or headphone jack"]},
+    {"name": "MacBook M1", "tag": "Retina display", "price": 79900, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/MacBook_M1.jpg?width=330", "about": "An Apple laptop for everyday and creative work.", "pos": ["Fast M1 chip", "Sharp Retina display"], "neg": ["Few ports", "RAM can't be upgraded"]},
+    {"name": "Logitech G502", "tag": "Wired gaming mouse", "price": 2999, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Logitech_G502_1_2017-01-01.jpg?width=330", "about": "A popular wired mouse with extra buttons.", "pos": ["Many programmable buttons", "Adjustable weight"], "neg": ["Heavy", "Cable can get in the way"]},
+    {"name": "Galaxy S23 256 GB", "tag": "256 GB, 5G", "price": 59999, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Back_of_the_Samsung_Galaxy_S23.jpg?width=330", "about": "The compact S23 with more storage.", "pos": ["256 GB storage", "5G and 120Hz screen"], "neg": ["Smaller battery", "No memory card slot"]},
+    {"name": "ThinkPad T430", "tag": "14 inch, upgradeable", "price": 28000, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lenovo_ThinkPad_T430.jpg?width=330", "about": "An older laptop that's easy to repair.", "pos": ["RAM and storage upgradeable", "Sturdy build"], "neg": ["Very old processor", "No official Windows 11"]},
+    {"name": "Apple iPad", "tag": "Sharp display", "price": 34900, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/IPAD.jpeg?width=330", "about": "A general-purpose tablet for study and fun.", "pos": ["Sharp display", "Smooth, simple software"], "neg": ["Accessories cost extra", "No memory card slot"]}
+];
+
+const cart = {};          // product index -> quantity
+let checkoutItem = null;  // product index for "Buy Now", null for a cart checkout
+let toastTimer;
+
+const $ = id => document.getElementById(id);
+const formatPrice = amount => "₹" + amount.toLocaleString("en-IN");
+const show = id => $(id).style.display = "flex";
+const hide = id => $(id).style.display = "none";
+
+$("productGrid").innerHTML = products.map((product, index) => `
+    <div class="product">
+        <img src="${product.image}" alt="${product.name}">
+        <div class="product-info">
+            <h3>${product.name}</h3>
+            <p class="tag">${product.tag}</p>
+            <div class="price">${formatPrice(product.price)}</div>
+            <details>
+                <summary>Details</summary>
+                <p>${product.about}</p>
+                <b>Positives</b><ul>${product.pos.map(t => `<li>${t}</li>`).join("")}</ul>
+                <b>Negatives</b><ul>${product.neg.map(t => `<li>${t}</li>`).join("")}</ul>
+            </details>
+            <div class="product-buttons">
+                <button class="add-btn" onclick="addToCart(${index})">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow(${index})">Buy Now</button>
+            </div>
+        </div>
+    </div>
+`).join("");
+
