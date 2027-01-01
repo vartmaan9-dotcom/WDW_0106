@@ -117,3 +117,113 @@ footer p { margin: 7px; font-size: 14px; color: #ccc; }
 </style>
 </head>
 
+<body>
+
+<header>
+    <div class="logo">Gadget<span>Bazaar.</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-buttons">
+        <button class="login-btn" onclick="openLogin()">Login</button>
+        <button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>SMART TECH.<br><span>SMART BUYS.</span></h1>
+        <p>
+            Phones, laptops, tablets, headphones and accessories, all in one place.
+        </p>
+        <button class="shop-btn"
+        onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            SHOP NOW
+        </button>
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <div class="section-heading">
+        <h2>Shop By Category</h2>
+        <p>Find the gadget you need.</p>
+    </div>
+    <div class="categories">
+        <div class="category"><h3>Phones</h3><p>Stay connected</p></div>
+        <div class="category"><h3>Laptops & Tablets</h3><p>Work and study</p></div>
+        <div class="category"><h3>Headphones</h3><p>Hear more, hear less noise</p></div>
+        <div class="category"><h3>Keyboards & Mice</h3><p>Type and play</p></div>
+    </div>
+</section>
+
+<section class="section" id="products">
+    <div class="section-heading">
+        <h2>Our Best Sellers</h2>
+        <p>Explore our popular gadgets.</p>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="banner">
+    <h2>UPGRADE YOUR EVERYDAY.</h2>
+    <p>
+        Find the right device for work, study and play.
+    </p>
+    <button class="shop-btn"
+    onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        Explore Products
+    </button>
+</section>
+
+<footer id="contact">
+    <h2>GadgetBazaar.</h2>
+    <p>Demo store with sample prices.</p>
+    <p>Email: support@gadgetbazaar.com</p>
+    <p>© 2027 GadgetBazaar. All Rights Reserved.</p>
+</footer>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <h2>Welcome to GadgetBazaar</h2>
+        <form onsubmit="login(event)">
+            <input type="email" placeholder="yourname@gmail.com" pattern=".+@gmail\.com" title="Use an email ending in @gmail.com" required>
+            <input type="password" placeholder="Enter Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <button class="close-btn" onclick="closeLogin()">Close</button>
+    </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal" id="cartModal">
+    <div class="modal-content cart-content">
+        <h2>Your Cart</h2>
+        <div id="cartItems"></div>
+        <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+        <button id="checkoutBtn" onclick="checkoutCart()">Checkout</button>
+        <button class="close-btn" onclick="closeCart()">Close</button>
+    </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-content">
+        <h2>Order Checkout</h2>
+        <p id="checkoutProduct"></p>
+        <form onsubmit="placeOrder(event)">
+            <input type="text" placeholder="Full Name" required id="customerName">
+            <input type="text" placeholder="Delivery Address" required id="customerAddress">
+            <input type="tel" placeholder="Phone Number" required id="customerPhone">
+            <select required><option value="">Payment method</option><option>Cash on delivery</option><option>UPI</option></select>
+            <button type="submit">Place Order</button>
+        </form>
+        <button class="close-btn" onclick="closeCheckout()">Close</button>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
